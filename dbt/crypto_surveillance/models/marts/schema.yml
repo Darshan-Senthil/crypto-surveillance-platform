@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fct_price_metrics
+    description: Enriched price metrics with momentum, spread pct, and volatility
+    columns:
+      - name: window_start
+        tests:
+          - not_null
+      - name: avg_price
+        tests:
+          - not_null
+
+  - name: daily_market_summary
+    description: Daily aggregated market stats per product
+    columns:
+      - name: trade_date
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null

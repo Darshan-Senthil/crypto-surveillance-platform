@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: crypto_db
+    database: crypto_db
+    schema: public
+    tables:
+      - name: ticker_metrics
+        description: Raw windowed metrics written by Spark Structured Streaming
+        columns:
+          - name: window_start
+            tests:
+              - not_null
+          - name: product_id
+            tests:
+              - not_null
+          - name: avg_price
+            tests:
+              - not_null
+
+models:
+  - name: stg_ticker_metrics
+    description: Cleaned staging layer for ticker metrics
+    columns:
+      - name: window_start
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['BTC-USD', 'ETH-USD', 'SOL-USD']

@@ -1,0 +1,25 @@
+# Environment variables - never commit these
+.env
+
+# dbt
+dbt/crypto_surveillance/target/
+dbt/crypto_surveillance/logs/
+dbt/crypto_surveillance/.user.yml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Airflow logs
+airflow/logs/
+
+# Mac
+.DS_Store
+
+# Spark checkpoints
+spark/checkpoint/
+dbt/crypto_surveillance/profiles.yml
+dbt/logs/
